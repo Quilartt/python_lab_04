@@ -1,0 +1,7 @@
+README.md
+pyproject.toml
+src/lab_04_algorithms.egg-info/PKG-INFO
+src/lab_04_algorithms.egg-info/SOURCES.txt
+src/lab_04_algorithms.egg-info/dependency_links.txt
+src/lab_04_algorithms.egg-info/requires.txt
+src/lab_04_algorithms.egg-info/top_level.txt
