@@ -3,6 +3,7 @@ from .errors import InvalidArgumentError
 
 
 def validate_random(n: int, seed: int | float | str | None = None) -> random.Random:
+    """Проверяет аргументы и создаёт генератор случайных чисел."""
     if type(n) is not int or n < 0:
         raise InvalidArgumentError(
             "Кол-во элементов должно быть неотрицательным целым числом")
@@ -33,10 +34,12 @@ def sorted_data(n: int, seed: int | float | str | None = None) -> list[int]:
         res.append(total)
     return res
 
+
 def reversed_data(n: int, seed: int | float | str | None = None) -> list[int]:
     """Генерирует список в обратном порядке"""
 
     return sorted_data(n, seed)[::-1]
+
 
 def duplicates_data(n: int, seed: int | float | str | None = None) -> list[int]:
     """Генерирует список с большим количеством дубликатов."""
@@ -44,7 +47,8 @@ def duplicates_data(n: int, seed: int | float | str | None = None) -> list[int]:
 
     limit = generator.randint(-10000, 10000)
 
-    return [generator.randint(limit, limit+10) for _ in range(n)]
+    return [generator.randint(limit, limit + 10) for _ in range(n)]
+
 
 def nearly_sorted_data(n: int, seed: int | float | str | None = None) -> list[int]:
     """Генерирует практически отсортированный список."""

@@ -30,13 +30,13 @@ def bubble_sort(
 ) -> list[int]:
     """Возвращает новый список, отсортированный пузырьковым методом.
 
-Исходный список не изменяется. Параметр key задаёт функцию
-вычисления ключа сравнения. Сортировка устойчивая.
+    Исходный список не изменяется. Параметр key задаёт функцию
+    вычисления ключа сравнения. Сортировка устойчивая.
 
-Raises:
-    InvalidArgumentError: Если передан не список целых чисел
-        или key не является вызываемым объектом и не равен None.
-"""
+    Raises:
+        InvalidArgumentError: Если передан не список целых чисел
+            или key не является вызываемым объектом и не равен None.
+    """
     validate_data(data, key)
         
     tmp_data = data[:]
@@ -56,10 +56,10 @@ Raises:
 
     return tmp_data
 
-
-def merge(left: list[tuple[Any, int]], 
-          right: list[tuple[Any, int]]
-          ) -> list[tuple[Any, int]]:
+def merge(
+    left: list[tuple[Any, int]],
+    right: list[tuple[Any, int]],
+) -> list[tuple[Any, int]]:
     """Слияние двух отсортированных списков."""
     res = []
     i = 0
@@ -77,7 +77,15 @@ def merge(left: list[tuple[Any, int]],
 
 
 def merge_sort(data: list[int], key: Callable[[int], Any] | None = None) -> list[int]:
-    """Рекурсивная сортировка слиянием."""
+    """Возвращает новый список, отсортированный методом слияния.
+
+    Исходный список не изменяется. Параметр key задаёт функцию
+    вычисления ключа сравнения. Сортировка устойчивая.
+
+    Raises:
+        InvalidArgumentError: Если передан не список целых чисел
+            или key не является вызываемым объектом и не равен None.
+    """
     validate_data(data, key)
     pairs = [(use_key(x, key), x) for x in data]
 
